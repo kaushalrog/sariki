@@ -24,3 +24,4 @@ def test_empty_report_is_safe():
     assert report["rating_count"] == 0
     assert report["dimension_means"] == {}
     assert "No issue tags" in report_markdown(report)
+    assert "## Coverage" in report_markdown(report)
