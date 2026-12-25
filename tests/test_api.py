@@ -15,6 +15,11 @@ def test_case_lookup_returns_requested_case():
     assert response.json()["language_code"] == "ta-IN"
 
 
+def test_case_lookup_rejects_unknown_case():
+    response = TestClient(app).get("/cases/does-not-exist")
+    assert response.status_code == 404
+
+
 def test_health_includes_version():
     response = TestClient(app).get("/health")
     assert response.status_code == 200
