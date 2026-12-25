@@ -3,7 +3,7 @@ from fastapi.responses import PlainTextResponse
 
 from .models import RatingCreate
 from .reporting import build_report, report_markdown
-from .store import load_cases, load_ratings, save_rating
+from .store import find_rating, load_cases, load_ratings, save_rating
 
 app = FastAPI(
     title="VaaniLab API",
