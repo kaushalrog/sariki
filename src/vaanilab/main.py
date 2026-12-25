@@ -22,6 +22,14 @@ def cases():
     return load_cases()
 
 
+@app.get("/cases/{case_id}")
+def case(case_id: str):
+    row = next((item for item in load_cases() if item.get("case_id") == case_id), None)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Unknown case_id")
+    return row
+
+
 @app.post("/ratings", status_code=201)
 def create_rating(payload: RatingCreate):
     known_ids = {row["case_id"] for row in load_cases()}
