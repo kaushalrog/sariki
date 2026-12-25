@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse
 
+from . import __version__
 from .models import RatingCreate
 from .reporting import build_report, report_markdown
 from .store import find_rating, load_cases, load_ratings, save_rating
