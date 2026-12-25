@@ -5,6 +5,7 @@ from typing import Any
 from .models import RATING_DIMENSIONS
 
 DIMENSIONS = list(RATING_DIMENSIONS)
+DIMENSION_LABELS = {name: name.replace("_", " ").title() for name in DIMENSIONS}
 
 
 def build_report(ratings: list[dict[str, Any]]) -> dict[str, Any]:
