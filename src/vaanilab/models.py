@@ -5,6 +5,13 @@ from uuid import uuid4
 from pydantic import BaseModel, Field
 
 Score = int
+SUPPORTED_ISSUE_TAGS = (
+    "mispronunciation", "code_mix", "proper_noun", "number_format",
+    "acronym", "pause", "intonation", "emotion_mismatch",
+    "unnatural_rhythm", "audio_artifact", "truncation", "latency",
+    "text_omission", "text_insertion", "other",
+)
+
 RATING_DIMENSIONS = (
     "intelligibility", "pronunciation", "naturalness",
     "prosodic_fit", "listening_comfort", "text_fidelity",
