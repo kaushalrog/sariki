@@ -33,7 +33,7 @@ def build_report(ratings: list[dict[str, Any]]) -> dict[str, Any]:
 def report_markdown(report: dict[str, Any]) -> str:
     lines = ["# VaaniLab evaluation report", "", f"- Ratings: {report['rating_count']}", "", "## Dimension means (1–5)"]
     for name, value in report["dimension_means"].items():
-        lines.append(f"- {name.replace('_', ' ').title()}: **{value:.2f}**")
+        lines.append(f"- {DIMENSION_LABELS[name]}: **{value:.2f}**")
     lines += ["", "## Observed issue tags"]
     if report["issue_counts"]:
         lines.extend(f"- {tag}: {count}" for tag, count in report["issue_counts"].items())
