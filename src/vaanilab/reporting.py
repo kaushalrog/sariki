@@ -16,6 +16,7 @@ def build_report(ratings: list[dict[str, Any]]) -> dict[str, Any]:
     }
     issue_counts = Counter(tag for row in ratings for tag in row.get("issue_tags", []))
     unique_case_count = len({row.get("case_id") for row in ratings if row.get("case_id")})
+    issue_rate = round(sum(bool(row.get("issue_tags")) for row in ratings) / len(ratings), 2) if ratings else 0.0
     return {
         "rating_count": len(ratings),
         "unique_case_count": unique_case_count,
