@@ -8,4 +8,5 @@ htmlcov/
 .DS_Store
 results/audio/*
 results/*.json
+results/*.jsonl
 results/*.md
