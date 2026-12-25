@@ -1,0 +1,42 @@
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
+
+from .models import RatingCreate
+from .reporting import build_report, report_markdown
+from .store import load_cases, load_ratings, save_rating
+
+app = FastAPI(
+    title="VaaniLab API",
+    description="A reproducible human-evaluation workbench for Indian-language TTS previews.",
+    version="0.1.0",
+)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "service": "vaanilab"}
+
+
+@app.get("/cases")
+def cases():
+    return load_cases()
+
+
+@app.post("/ratings", status_code=201)
+def create_rating(payload: RatingCreate):
+    known_ids = {row["case_id"] for row in load_cases()}
+    if payload.case_id not in known_ids:
+        raise HTTPException(status_code=404, detail="Unknown case_id")
+    row = payload.model_dump(mode="json")
+    save_rating(row)
+    return {"saved": True, "run_id": payload.run_id}
+
+
+@app.get("/report")
+def report():
+    return build_report(load_ratings())
+
+
+@app.get("/report/markdown", response_class=PlainTextResponse)
+def report_as_markdown():
+    return report_markdown(build_report(load_ratings()))
