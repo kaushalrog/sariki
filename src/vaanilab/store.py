@@ -29,3 +29,7 @@ def save_rating(row: dict[str, Any]) -> None:
 
 def load_ratings() -> list[dict[str, Any]]:
     return _load_jsonl(RATINGS_FILE)
+
+
+def find_rating(run_id: str) -> dict[str, Any] | None:
+    return next((row for row in load_ratings() if row.get("run_id") == run_id), None)
