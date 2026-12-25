@@ -22,6 +22,8 @@ def load_cases() -> list[dict[str, Any]]:
 
 
 def save_rating(row: dict[str, Any]) -> None:
+    if row.get("run_id") and find_rating(row["run_id"]):
+        raise ValueError("run_id already exists")
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     with _lock, RATINGS_FILE.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
