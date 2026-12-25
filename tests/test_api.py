@@ -9,6 +9,12 @@ def test_cases_listing_returns_seed_corpus():
     assert response.json()[0]["case_id"] == "ta-native-001"
 
 
+def test_case_lookup_returns_requested_case():
+    response = TestClient(app).get("/cases/ta-native-001")
+    assert response.status_code == 200
+    assert response.json()["language_code"] == "ta-IN"
+
+
 def test_health_includes_version():
     response = TestClient(app).get("/health")
     assert response.status_code == 200
