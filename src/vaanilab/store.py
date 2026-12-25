@@ -18,13 +18,7 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
 
 def load_cases() -> list[dict[str, Any]]:
     path = DATA_DIR / "test_cases.jsonl"
-    if not path.exists():
-        return []
-    rows = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            rows.append(json.loads(line))
-    return rows
+    return _load_jsonl(path)
 
 
 def save_rating(row: dict[str, Any]) -> None:
