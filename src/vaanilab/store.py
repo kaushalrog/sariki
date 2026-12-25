@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 RESULTS_DIR = ROOT / "results"
 RATINGS_FILE = RESULTS_DIR / "ratings.jsonl"
- _lock = Lock()
+_lock = Lock()
 
 
 def _load_jsonl(path: Path) -> list[dict[str, Any]]:
