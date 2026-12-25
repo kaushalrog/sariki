@@ -20,6 +20,14 @@ def test_case_lookup_rejects_unknown_case():
     assert response.status_code == 404
 
 
+def test_ratings_listing_is_empty_without_results_file(tmp_path, monkeypatch):
+    import vaanilab.main as main
+    monkeypatch.setattr(main, "load_ratings", lambda: [])
+    response = TestClient(app).get("/ratings")
+    assert response.status_code == 200
+    assert response.json() == []
+
+
 def test_health_includes_version():
     response = TestClient(app).get("/health")
     assert response.status_code == 200
