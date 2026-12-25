@@ -40,6 +40,19 @@ def create_rating(payload: RatingCreate):
     return {"saved": True, "run_id": payload.run_id}
 
 
+@app.get("/ratings")
+def ratings():
+    return load_ratings()
+
+
+@app.get("/ratings/{run_id}")
+def rating(run_id: str):
+    row = find_rating(run_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="Unknown run_id")
+    return row
+
+
 @app.get("/report")
 def report():
     return build_report(load_ratings())
