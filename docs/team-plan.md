@@ -27,6 +27,10 @@
 
 The official FAQ says the hackathon ends at 12 AM IST on Dec 30, so Dec 29 is the last full build day.
 
+## Corpus review reminder
+
+New prompts should remain synthetic until a fluent or native reviewer confirms the wording and expected pronunciation.
+
 ## Day-1 acceptance criteria
 
 - [ ] Public repository exists and has a useful README.
