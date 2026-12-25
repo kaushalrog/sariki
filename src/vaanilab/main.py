@@ -15,7 +15,7 @@ app = FastAPI(
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "vaanilab"}
+    return {"status": "ok", "service": "vaanilab", "version": __version__}
 
 
 @app.get("/cases")
