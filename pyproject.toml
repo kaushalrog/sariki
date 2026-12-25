@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Reproducible TTS beta evaluation and feedback workbench"
 requires-python = ">=3.10"
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
