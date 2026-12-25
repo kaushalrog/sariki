@@ -3,6 +3,12 @@ from fastapi.testclient import TestClient
 from vaanilab.main import app
 
 
+def test_cases_listing_returns_seed_corpus():
+    response = TestClient(app).get("/cases")
+    assert response.status_code == 200
+    assert response.json()[0]["case_id"] == "ta-native-001"
+
+
 def test_health_includes_version():
     response = TestClient(app).get("/health")
     assert response.status_code == 200
