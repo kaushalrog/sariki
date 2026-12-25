@@ -37,7 +37,10 @@ def create_rating(payload: RatingCreate):
     if payload.case_id not in known_ids:
         raise HTTPException(status_code=404, detail="Unknown case_id")
     row = payload.model_dump(mode="json")
-    save_rating(row)
+    try:
+        save_rating(row)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {"saved": True, "run_id": payload.run_id}
 
 
