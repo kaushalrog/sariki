@@ -46,4 +46,6 @@ Track API success/failure, latency, output duration, empty/corrupt audio, clippi
 
 ## Reporting
 
+The generated report is a descriptive snapshot of recorded rows and should be reviewed alongside the raw ratings.
+
 Report sample count, reviewer language level, number of unique cases, repeats, voice labels and settings coverage. Call the aggregate a team evaluation summary, not a statistically representative MOS or population benchmark. Separate observed defects from hypotheses.
