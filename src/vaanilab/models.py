@@ -5,6 +5,10 @@ from uuid import uuid4
 from pydantic import BaseModel, Field
 
 Score = int
+RATING_DIMENSIONS = (
+    "intelligibility", "pronunciation", "naturalness",
+    "prosodic_fit", "listening_comfort", "text_fidelity",
+)
 
 
 class EvaluationCase(BaseModel):
