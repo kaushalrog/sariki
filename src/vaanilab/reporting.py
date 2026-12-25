@@ -20,6 +20,7 @@ def build_report(ratings: list[dict[str, Any]]) -> dict[str, Any]:
         "rating_count": len(ratings),
         "unique_case_count": unique_case_count,
         "voice_labels": sorted({row.get("voice_label") for row in ratings if row.get("voice_label")}),
+        "settings_keys": sorted({key for row in ratings for key in row.get("settings", {})}),
         "dimension_means": means,
         "issue_counts": dict(issue_counts.most_common()),
         "reviewer_language_levels": dict(Counter(r.get("reviewer_language_level", "unknown") for r in ratings)),
