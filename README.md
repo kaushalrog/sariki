@@ -20,6 +20,9 @@ Existing multilingual leaderboards and Indian-language speech benchmarks already
 
 ## Quick start
 
+Run commands from the repository root so the bundled data and results paths resolve consistently.
+
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
