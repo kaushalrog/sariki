@@ -37,6 +37,7 @@ Open `http://127.0.0.1:8000/docs`.
 
 - `GET /health` — service health.
 - `GET /cases` — evaluation corpus.
+- `GET /cases/{case_id}` — retrieve one stable evaluation case.
 - `POST /ratings` — save one listening evaluation.
 - `GET /ratings` — recorded rating rows for local review.
 - `GET /ratings/{run_id}` — retrieve one reproducibility record.
