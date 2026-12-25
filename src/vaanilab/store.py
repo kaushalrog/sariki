@@ -28,10 +28,4 @@ def save_rating(row: dict[str, Any]) -> None:
 
 
 def load_ratings() -> list[dict[str, Any]]:
-    if not RATINGS_FILE.exists():
-        return []
-    rows = []
-    for line in RATINGS_FILE.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            rows.append(json.loads(line))
-    return rows
+    return _load_jsonl(RATINGS_FILE)
