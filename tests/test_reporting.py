@@ -14,6 +14,7 @@ def test_report_aggregates_ratings():
     assert report["rating_count"] == 2
     assert report["dimension_means"]["pronunciation"] == 2.5
     assert report["issue_counts"]["proper_noun"] == 2
+    assert report["unique_case_count"] == 0
     assert "not a representative population estimate" in report["interpretation"]
 
 
