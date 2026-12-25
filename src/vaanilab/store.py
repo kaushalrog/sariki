@@ -7,7 +7,13 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 RESULTS_DIR = ROOT / "results"
 RATINGS_FILE = RESULTS_DIR / "ratings.jsonl"
-_lock = Lock()
+ _lock = Lock()
+
+
+def _load_jsonl(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def load_cases() -> list[dict[str, Any]]:
