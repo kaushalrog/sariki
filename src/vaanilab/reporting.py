@@ -2,10 +2,9 @@ from collections import Counter
 from statistics import mean
 from typing import Any
 
-DIMENSIONS = [
-    "intelligibility", "pronunciation", "naturalness",
-    "prosodic_fit", "listening_comfort", "text_fidelity",
-]
+from .models import RATING_DIMENSIONS
+
+DIMENSIONS = list(RATING_DIMENSIONS)
 
 
 def build_report(ratings: list[dict[str, Any]]) -> dict[str, Any]:
