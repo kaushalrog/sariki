@@ -33,6 +33,8 @@ uvicorn vaanilab.main:app --reload
 
 Open `http://127.0.0.1:8000/docs`.
 
+To quickly verify the local corpus, run `python -m vaanilab case-count`.
+
 ## API
 
 - `GET /health` — service health.
