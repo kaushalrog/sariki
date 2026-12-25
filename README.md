@@ -44,6 +44,8 @@ Open `http://127.0.0.1:8000/docs`.
 - `GET /report` — summary by evaluation dimension and issue tag.
 - `GET /report/markdown` — export a Markdown feedback report.
 
+Reports also include unique case count, voice-label coverage, settings keys and the share of ratings carrying issue tags.
+
 The API currently records human evaluations. Connect the private TTS preview client only after confirming the exact SDK, endpoint, request fields, speaker identifiers and limits in the private tester documentation.
 
 ## Human evaluation rubric
